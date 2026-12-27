@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Part Modifikasi Motor Honda, Yamaha, Suzuki dan Kawasaki</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1d2330;--mut:#5d6575;--bd:#e1e4ea;--ac:#d9421c}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1e2126;--tx:#eceef2;--mut:#a3a9b5;--bd:#32363e;--ac:#ff6b3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:34px 0 10px}
+h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,2.2rem)}
+header p{margin:0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 6px}
+nav a{padding:8px 16px;border:1px solid var(--bd);border-radius:999px;color:var(--tx);text-decoration:none;background:var(--card);font-weight:600;font-size:.92rem}
+nav a:hover{border-color:var(--ac);color:var(--ac)}
+section{padding-top:26px;scroll-margin-top:10px}
+h2{margin:0;font-size:1.4rem;border-left:5px solid var(--ac);padding-left:10px}
+.sub{margin:6px 0 14px;color:var(--mut);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;padding-bottom:12px}
+.ph{aspect-ratio:4/3;background:var(--bd)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.no{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.85rem}
+.ph.no a{color:var(--ac);text-align:center;padding:8px;font-weight:600;font-size:.9rem;text-decoration:none}
+.card h3{margin:12px 14px 2px;font-size:1.05rem}
+.bt{display:block;margin:0 14px;font-weight:700;color:var(--ac);font-size:.9rem}
+.card ul{margin:8px 14px 0;padding-left:18px;font-size:.92rem}
+.card li{margin-bottom:4px}
+.cat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:30px 0 16px;font-size:.9rem;color:var(--mut)}
+.cat b{color:var(--tx)}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 0 36px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<h1>Daftar Part Modifikasi Motor</h1>
+<p>Part yang cocok untuk motor Honda, Yamaha, Suzuki, dan Kawasaki</p>
+<nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<p class="cat"><b>Catatan:</b> Kecocokan bersifat umum per tipe motor (matic, sport, trail, retro). Cek tahun produksi, kapasitas mesin, dan spesifikasi di toko sebelum membeli. Harga hanya perkiraan. Perhatikan batas kebisingan knalpot dan pengaruh modifikasi terhadap garansi serta keselamatan berkendara.</p>
+<footer>Informasi part modifikasi, untuk penggunaan pendidikan</footer>
+</div>
+<script>
+// Foto: tempel alamat gambar di sini, mis. FOTO[0]="https://..."  (nomor = urutan part)
+// Atau taruh file di folder img/ dengan nama part-0.jpg, part-1.jpg, dst.
+const FOTO={};
+function noPic(i){const d=i.parentNode;d.classList.add("no");d.innerHTML='<a href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(i.alt+' motor')+'" target="_blank" rel="noopener">Cari foto '+i.alt+' ↗</a>'}
+const MODELS={
+Honda:{"Vario 125/160":"matic","BeAT":"matic","Scoopy":"matic","PCX 160":"matic","ADV 160":"matic","CBR150R":"sport","CB150R":"sport"},
+Yamaha:{"NMAX":"matic","Aerox 155":"matic","Mio / Fino":"matic","XSR 155":"retro","R15":"sport","MT-15":"sport"},
+Suzuki:{"Satria F150":"sport","GSX-R150":"sport","GSX-S150":"sport","Address":"matic"},
+Kawasaki:{"Ninja 250":"sport","ZX-25R":"sport","Z250":"sport","KLX 150":"trail","W175":"retro"}
+};
+const P=[
+{n:"Knalpot Slip-on",c:"Knalpot",t:["sport","retro"],d:"Mengganti bagian belakang knalpot saja. Suara lebih berkarakter dan bobot lebih ringan, tanpa mengubah header standar.",p:"Rp1,5 – 8 jt",tip:{Honda:"CBR150R/CB150R: pilih yang tetap menjaga torsi bawah untuk harian.",Yamaha:"R15 & MT-15 punya banyak pilihan slip-on bolt-on, mudah dipasang.",Suzuki:"Satria F150 sangat responsif terhadap knalpot, siap-pakai banyak tersedia.",Kawasaki:"Ninja 250/ZX-25R: pilih ukuran silencer sesuai karakter mesin 2-silinder."}},
+{n:"Knalpot Racing Matic",c:"Knalpot",t:["matic"],d:"Knalpot freeflow untuk skuter matic. Cocok jika ingin akselerasi lebih spontan, sebaiknya dipadukan dengan setting CVT.",p:"Rp700 rb – 3 jt",tip:{Honda:"Vario & BeAT: pastikan sesuai kapasitas 110/125/160.",Yamaha:"NMAX/Aerox: model VVA perlu knalpot yang kompatibel.",Suzuki:"Address: pilihan terbatas, cek kecocokan flange.",Kawasaki:""}},
+{n:"Shock Belakang Upgrade",c:"Suspensi",t:["matic","sport","retro"],d:"Shock dengan peredam dan preload yang bisa diatur membuat motor lebih stabil, nyaman, dan tidak ngayun saat berboncengan.",p:"Rp500 rb – 4 jt",tip:{Honda:"Matic Honda: pilih panjang shock sesuai standar agar tinggi jok tetap aman.",Yamaha:"NMAX: shock tabung gas sangat membantu untuk touring.",Suzuki:"Satria F150: shock tabung atau monoshock sesuai tipe.",Kawasaki:"Ninja 250: pilih yang bisa disetel rebound."}},
+{n:"Upgrade Fork / Per Depan",c:"Suspensi",t:["sport","trail"],d:"Per atau oli fork yang lebih kaku mengurangi nyelam saat pengereman keras. Untuk trail, travel yang pas penting untuk jalan rusak.",p:"Rp300 rb – 3 jt",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:"KLX 150: pilih per sesuai bobot dan medan."}},
+{n:"Velg Racing",c:"Roda & Ban",t:["matic","sport","retro"],d:"Velg ringan (alloy/forged) mengurangi beban putar sehingga akselerasi dan handling terasa lebih enteng.",p:"Rp800 rb – 6 jt",tip:{Honda:"Cek ukuran ring (14/12/17) dan lebar sebelum beli.",Yamaha:"Aerox/NMAX: ukuran ring dan lebar harus sesuai swing arm.",Suzuki:"",Kawasaki:""}},
+{n:"Ban Grip Tinggi",c:"Roda & Ban",t:["matic","sport","trail","retro"],d:"Ban semi-slick untuk aspal atau ban dual-purpose/trail untuk off-road. Modifikasi paling berpengaruh pada keselamatan.",p:"Rp300 rb – 1,5 jt/ban",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:"KLX 150: pilih ban dual-purpose jika sering lewat aspal dan tanah."}},
+{n:"Kampas & Cakram Rem",c:"Rem",t:["matic","sport","trail","retro"],d:"Kampas rem semi-metallic atau sintered dan cakram lebih besar meningkatkan daya henti dan ketahanan panas.",p:"Rp150 – 1,5 jt",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:""}},
+{n:"Selang Rem Braided",c:"Rem",t:["matic","sport"],d:"Selang rem berlapis stainless membuat tuas lebih padat dan respons lebih konsisten.",p:"Rp250 – 900 rb",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:"Ninja/Z250: pilih panjang sesuai posisi setang."}},
+{n:"Kit CVT (Roller, Per, Pulley)",c:"Mesin & CVT",t:["matic"],d:"Roller lebih ringan dan per CVT yang sesuai mengubah karakter tarikan: bawah lebih galak atau putaran atas lebih panjang.",p:"Rp150 – 1,2 jt",tip:{Honda:"Vario/BeAT: roller ringan memberi tarikan awal lebih enteng.",Yamaha:"NMAX/Aerox: sesuaikan dengan sistem CVT bawaan.",Suzuki:"Address: pilih komponen sesuai kapasitas mesin.",Kawasaki:""}},
+{n:"Filter Udara High-Flow",c:"Mesin & CVT",t:["matic","sport","trail","retro"],d:"Filter yang bisa dicuci dan dipakai ulang membuat aliran udara lebih lancar. Pilihan hemat dengan efek halus.",p:"Rp100 – 800 rb",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:""}},
+{n:"ECU / Piggyback Tuning",c:"Mesin & CVT",t:["matic","sport"],d:"Penyesuaian rasio bahan bakar dan pengapian pada motor injeksi, terutama setelah knalpot atau filter diganti. Sebaiknya dikerjakan bengkel tuner.",p:"Rp1 – 6 jt",tip:{Honda:"",Yamaha:"R15/MT-15: sangat umum dikombinasikan dengan knalpot full system.",Suzuki:"",Kawasaki:"ZX-25R: lakukan di bengkel yang paham mesin high-rev."}},
+{n:"Lampu LED / Projector",c:"Lampu",t:["matic","sport","trail","retro"],d:"Lampu utama lebih terang dan efisien. Pilih yang berpola sorot rapi agar tidak menyilaukan.",p:"Rp100 – 1,5 jt",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:""}},
+{n:"Windshield / Visor",c:"Proteksi & Aksesori",t:["matic","sport"],d:"Mengurangi hantaman angin dan lelah di jalan jauh. Pilih tinggi yang pas agar pandangan tetap nyaman.",p:"Rp150 – 900 rb",tip:{Honda:"ADV 160/PCX: banyak pilihan khusus model.",Yamaha:"NMAX: varian touring tersedia.",Suzuki:"",Kawasaki:""}},
+{n:"Crash Protector / Slider",c:"Proteksi & Aksesori",t:["sport","matic","retro"],d:"Melindungi bodi dan mesin saat jatuh ringan. Investasi kecil untuk menghindari biaya perbaikan besar.",p:"Rp150 – 900 rb",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:"Ninja 250: pilih yang dudukannya sesuai titik frame."}},
+{n:"Handguard & Skid Plate",c:"Proteksi & Aksesori",t:["trail"],d:"Handguard melindungi tangan dan tuas dari ranting dan jatuh, skid plate melindungi bagian bawah mesin dari batu.",p:"Rp250 – 1,5 jt",tip:{Honda:"",Yamaha:"",Suzuki:"",Kawasaki:"KLX 150: banyak tersedia bolt-on."}},
+{n:"Rantai & Gir Set",c:"Mesin & CVT",t:["sport","trail","retro"],d:"Rasio gir lebih kecil di depan atau lebih besar di belakang memberi tarikan lebih ringan, kebalikannya untuk top speed.",p:"Rp250 – 1,2 jt",tip:{Honda:"",Yamaha:"",Suzuki:"Satria F150: ganti gir set komplit sekaligus agar awet.",Kawasaki:"KLX 150: gir kecil memudahkan di tanjakan."}}
+];
+const main=document.getElementById("main"),nav=document.getElementById("nav");
+Object.keys(MODELS).forEach(b=>{
+const id=b.toLowerCase();
+nav.innerHTML+='<a href="#'+id+'">'+b+'</a>';
+const ms=Object.entries(MODELS[b]);
+let h='<h2>Part untuk Motor '+b+'</h2><p class="sub">Model: '+Object.keys(MODELS[b]).join(", ")+'</p><div class="grid">';
+P.forEach((p,i)=>{
+const fit=ms.filter(([m,t])=>p.t.includes(t)).map(([m])=>m);
+if(!fit.length)return;
+h+='<article class="card"><div class="ph"><img src="'+(FOTO[i]||'img/part-'+i+'.jpg')+'" alt="'+p.n+'" loading="lazy" onerror="noPic(this)"></div><h3>'+p.n+'</h3><span class="bt">Perkiraan harga: '+p.p+'</span><ul><li>'+p.d+'</li><li>Cocok untuk: '+fit.join(", ")+'.</li>'+(p.tip[b]?'<li>Tips '+b+': '+p.tip[b]+'</li>':'')+'</ul></article>';
+});
+const s=document.createElement("section");s.id=id;s.innerHTML=h+'</div>';main.appendChild(s);
+});
+</script>
+</body>
+</html>
